@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Watchlist</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-film"></i> My Movie Watchlist</h1>
+            <p class="subtitle">Track movies you want to watch</p>
+        </header>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <i class="fas fa-eye"></i>
+                <div>
+                    <h3>Watched</h3>
+                    <p id="watched-count">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <h3>To Watch</h3>
+                    <p id="to-watch-count">0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star"></i>
+                <div>
+                    <h3>Avg Rating</h3>
+                    <p id="avg-rating">0.0</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-calendar"></i>
+                <div>
+                    <h3>Total Movies</h3>
+                    <p id="total-movies">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-plus-circle"></i> Add New Movie</h2>
+                </div>
+                
+                <div class="movie-form">
+                    <div class="form-group">
+                        <label for="movie-title"><i class="fas fa-tag"></i> Movie Title</label>
+                        <input type="text" id="movie-title" placeholder="Enter movie title">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="movie-year"><i class="fas fa-calendar-alt"></i> Release Year</label>
+                        <input type="number" id="movie-year" placeholder="2024" min="1900" max="2030">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="movie-genre"><i class="fas fa-theater-masks"></i> Genre</label>
+                        <select id="movie-genre">
+                            <option value="action">🎬 Action</option>
+                            <option value="comedy">😂 Comedy</option>
+                            <option value="drama">🎭 Drama</option>
+                            <option value="horror">👻 Horror</option>
+                            <option value="sci-fi">🚀 Sci-Fi</option>
+                            <option value="romance">💖 Romance</option>
+                            <option value="thriller">🔪 Thriller</option>
+                            <option value="animation">🐰 Animation</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-star"></i> Your Rating</label>
+                        <div class="rating-stars">
+                            <i class="fas fa-star" data-rating="1"></i>
+                            <i class="fas fa-star" data-rating="2"></i>
+                            <i class="fas fa-star" data-rating="3"></i>
+                            <i class="fas fa-star" data-rating="4"></i>
+                            <i class="fas fa-star" data-rating="5"></i>
+                        </div>
+                        <div class="rating-value" id="rating-value">Not rated</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-eye"></i> Status</label>
+                        <div class="status-buttons">
+                            <button class="status-btn active" data-status="to-watch">
+                                <i class="fas fa-clock"></i> To Watch
+                            </button>
+                            <button class="status-btn" data-status="watched">
+                                <i class="fas fa-eye"></i> Watched
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="movie-notes"><i class="fas fa-sticky-note"></i> Notes</label>
+                        <textarea id="movie-notes" placeholder="Add your thoughts about this movie..." rows="3"></textarea>
+                    </div>
+                    
+                    <button id="add-movie-btn" class="add-btn">
+                        <i class="fas fa-plus"></i> Add to Watchlist
+                    </button>
+                </div>
+                
+                <div class="quick-add">
+                    <h3><i class="fas fa-bolt"></i> Quick Add</h3>
+                    <div class="quick-buttons">
+                        <button class="quick-btn" data-movie="Inception (2010)">
+                            <i class="fas fa-plus"></i> Inception
+                        </button>
+                        <button class="quick-btn" data-movie="The Shawshank Redemption (1994)">
+                            <i class="fas fa-plus"></i> Shawshank
+                        </button>
+                        <button class="quick-btn" data-movie="The Dark Knight (2008)">
+                            <i class="fas fa-plus"></i> Dark Knight
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-list"></i> My Watchlist</h2>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-movie" placeholder="Search movies...">
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="to-watch">To Watch</button>
+                        <button class="filter-btn" data-filter="watched">Watched</button>
+                        <button class="filter-btn" data-filter="action">Action</button>
+                        <button class="filter-btn" data-filter="comedy">Comedy</button>
+                        <button class="filter-btn" data-filter="drama">Drama</button>
+                    </div>
+                    <div class="sort-buttons">
+                        <select id="sort-movies">
+                            <option value="date-added">Date Added</option>
+                            <option value="rating">Rating</option>
+                            <option value="year">Year</option>
+                            <option value="title">Title</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="movies-container" id="movies-container">
+                    <div class="empty-movies">
+                        <div class="empty-icon">
+                            <i class="fas fa-film"></i>
+                        </div>
+                        <h3>No movies in your watchlist</h3>
+                        <p>Add your first movie using the form on the left!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="clear-section">
+            <button id="clear-all-btn" class="clear-btn">
+                <i class="fas fa-trash"></i> Clear All Movies
+            </button>
+            <button id="export-btn" class="export-btn">
+                <i class="fas fa-download"></i> Export Watchlist
+            </button>
+        </div>
+
+        <footer>
+            <p>Made with <i class="fas fa-heart"></i> using Vanilla JavaScript</p>
+        </footer>
+    </div>
+
+    <div class="modal" id="edit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Edit Movie</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-movie-id">
+                <div class="form-group">
+                    <label for="edit-title">Movie Title</label>
+                    <input type="text" id="edit-title">
+                </div>
+                <div class="form-group">
+                    <label for="edit-year">Release Year</label>
+                    <input type="number" id="edit-year" min="1900" max="2030">
+                </div>
+                <div class="form-group">
+                    <label for="edit-genre">Genre</label>
+                    <select id="edit-genre">
+                        <option value="action">Action</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="drama">Drama</option>
+                        <option value="horror">Horror</option>
+                        <option value="sci-fi">Sci-Fi</option>
+                        <option value="romance">Romance</option>
+                        <option value="thriller">Thriller</option>
+                        <option value="animation">Animation</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Rating</label>
+                    <div class="rating-stars">
+                        <i class="fas fa-star" data-edit-rating="1"></i>
+                        <i class="fas fa-star" data-edit-rating="2"></i>
+                        <i class="fas fa-star" data-edit-rating="3"></i>
+                        <i class="fas fa-star" data-edit-rating="4"></i>
+                        <i class="fas fa-star" data-edit-rating="5"></i>
+                    </div>
+                    <div class="rating-value" id="edit-rating-value">Not rated</div>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <div class="status-buttons">
+                        <button class="status-btn" data-edit-status="to-watch">
+                            <i class="fas fa-clock"></i> To Watch
+                        </button>
+                        <button class="status-btn" data-edit-status="watched">
+                            <i class="fas fa-eye"></i> Watched
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-notes">Notes</label>
+                    <textarea id="edit-notes" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button id="update-movie-btn" class="update-btn">
+                        <i class="fas fa-check"></i> Update Movie
+                    </button>
+                    <button id="cancel-edit-btn" class="cancel-btn">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
